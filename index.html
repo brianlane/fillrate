@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Fillrate — From ad spend to booked calls</title>
+<meta name="description" content="Fillrate is an AI-native agency in Phoenix, AZ. Human-made ads, expert media buying, and AI agents that follow up with every lead in seconds and book the appointment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0B0B09; --bg2:#101010; --panel:#141412; --panel2:#191914;
+    --ink:#F3EFE6; --muted:#A8A294; --faint:#6E6A5E;
+    --line:#27271F; --gold:#C6A34F; --gold-ink:#0B0B09;
+    --font-d:"Playfair Display",Georgia,serif; --font-b:"Archivo",system-ui,sans-serif; --font-m:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.65;font-size:16px}
+  h1,h2,h3{font-family:var(--font-d);line-height:1.08;margin:0;font-weight:700}
+  h1 em,h2 em{font-style:italic;color:var(--gold);font-weight:600}
+  p{margin:0}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .kicker{font-family:var(--font-m);font-weight:600;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+  .lead{color:var(--muted);font-size:18px;max-width:40em;margin-bottom:34px}
+  .lead b{color:var(--ink)}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(36px,5vw,56px);margin-bottom:20px;max-width:14em}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,11,9,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+  .logo{font-family:var(--font-d);font-weight:700;font-size:27px;letter-spacing:-.01em;text-decoration:none;line-height:1}
+  .logo em{font-style:italic;color:var(--gold);font-weight:600}
+  .logo small{display:block;font-family:var(--font-m);font-weight:500;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+  .navlinks{display:flex;gap:6px;align-items:center}
+  .navlinks a{text-decoration:none;font-family:var(--font-m);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:10px 12px;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--gold-ink);text-decoration:none;font-family:var(--font-m);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:16px 28px;border:1px solid var(--gold);cursor:pointer;border-radius:2px}
+  .btn:hover{background:#D8B968;border-color:#D8B968}
+  .btn.ghost{background:transparent;color:var(--gold)}
+  .btn.ghost:hover{background:rgba(198,163,79,.1);color:var(--gold)}
+  .btn.small{padding:11px 18px;font-size:12px}
+  .navlinks a.btn{color:var(--gold-ink)}
+  .navlinks a.btn.ghost{color:var(--gold)}
+  #menuBtn{display:none;background:transparent;border:1px solid var(--line);border-radius:2px;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--ink)}
+  @media(max-width:860px){ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 24px 18px;gap:2px} .navlinks.open{display:flex} .navlinks a{padding:12px 4px} #menuBtn{display:block} header{position:relative} }
+  /* hero */
+  .hero{padding:110px 0 90px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.35;pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero .kicker{margin-bottom:26px}
+  .hero h1{font-size:clamp(46px,7.5vw,88px);font-weight:800;max-width:12em;margin:0 auto}
+  .hero .sub{font-size:19px;color:var(--muted);margin:30px auto 38px;max-width:36em}
+  .hero .sub b{color:var(--ink)}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:52px}
+  .chip{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--line);padding:9px 16px;border-radius:2px;background:rgba(20,20,18,.7)}
+  /* why */
+  .why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  @media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+  .why-copy p{color:var(--muted);font-size:17px;margin-bottom:20px}
+  .why-copy p b{color:var(--ink)}
+  .quote{border-left:2px solid var(--gold);background:var(--panel);padding:30px 32px;font-family:var(--font-d);font-style:italic;font-size:23px;line-height:1.45}
+  .quote span{display:block;margin-top:16px;font-family:var(--font-m);font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
+  .svc{background:var(--panel);padding:32px 28px}
+  .svc .num{font-family:var(--font-m);font-size:12px;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:16px}
+  .svc h3{font-size:23px;margin-bottom:10px}
+  .svc p{color:var(--muted);font-size:15px}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--bg2);padding:24px}
+  .step .wk{font-family:var(--font-m);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .step h3{font-size:19px;margin:8px 0 6px}
+  .step p{font-size:14px;color:var(--muted)}
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:900px){.calc{grid-template-columns:1fr}}
+  .calc-box{background:var(--panel);padding:30px}
+  .field{margin-bottom:24px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:8px}
+  .field label output{font-family:var(--font-d);font-weight:700;font-size:19px;color:var(--gold)}
+  input[type=range]{width:100%;accent-color:var(--gold);height:36px}
+  .field small{color:var(--faint);font-size:13px;display:block}
+  .field.target{border:1px dashed #4A4433;padding:16px 16px 10px;margin-left:-16px;margin-right:-16px}
+  .result-big{font-family:var(--font-d);font-size:56px;font-weight:800;line-height:1;color:var(--gold)}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+  .result-grid div{background:var(--panel2);padding:16px}
+  .result-grid b{display:block;font-family:var(--font-d);font-size:24px}
+  .result-grid span{font-size:13px;color:var(--muted)}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:16px}
+  /* verticals */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:900px){.grid3{grid-template-columns:1fr}}
+  .vcard{background:var(--panel);padding:30px 28px}
+  .vcard .tag{font-family:var(--font-m);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px}
+  .vcard h3{font-size:24px;margin-bottom:10px}
+  .vcard p{color:var(--muted);font-size:15px}
+  .vcard .ex{margin-top:16px;font-size:14px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:14px}
+  .notfit{margin-top:26px;color:var(--muted);font-size:15px;max-width:46em}
+  .notfit b{color:var(--ink)}
+  /* choose us */
+  .choose-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:820px){.choose-grid{grid-template-columns:1fr}}
+  .choose{background:var(--panel);padding:32px 28px}
+  .choose h3{font-size:24px;margin-bottom:10px}
+  .choose h3 em{font-style:italic;color:var(--gold);font-weight:600}
+  .choose p{color:var(--muted);font-size:15px}
+  .partners{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+  @media(max-width:820px){.partners{grid-template-columns:1fr}}
+  .person{background:var(--bg2);padding:26px 28px;display:flex;gap:18px;align-items:flex-start}
+  .avatar{flex:0 0 56px;width:56px;height:56px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:19px;color:var(--gold)}
+  .person h3{font-size:21px}
+  .person .role{font-family:var(--font-m);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:4px 0 8px}
+  .person p{color:var(--muted);font-size:14px}
+  /* pricing */
+  .price-card{background:var(--panel);border:1px solid var(--line);padding:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px}
+  @media(max-width:900px){.price-card{grid-template-columns:1fr;padding:28px}}
+  .price-card h3{font-size:30px;margin-bottom:12px}
+  .price-card p{color:var(--muted);font-size:16px}
+  .price-card p b{color:var(--ink)}
+  .formula{font-family:var(--font-d);font-weight:700;font-size:clamp(22px,3vw,30px);background:var(--bg2);border:1px solid var(--line);padding:20px 22px;margin:22px 0;color:var(--ink)}
+  .formula span{color:var(--gold);font-style:italic}
+  .incl{list-style:none;margin:0;padding:0}
+  .incl li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+  .incl li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .incl li:last-child{border-bottom:none}
+  .incl-head{font-family:var(--font-m);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--gold);margin-bottom:8px}
+  /* faq */
+  details{border:1px solid var(--line);background:var(--panel);margin-bottom:10px;padding:4px 22px}
+  summary{cursor:pointer;font-weight:700;font-family:var(--font-d);font-size:19px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;color:var(--gold);font-family:var(--font-b);font-weight:400}
+  details[open ] summary::after{content:"−"}
+  details p{color:var(--muted);padding:0 0 18px;font-size:15px}
+  /* close / brief */
+  .close{text-align:center}
+  .close h2{margin-left:auto;margin-right:auto}
+  .close .lead{margin-left:auto;margin-right:auto}
+  .brief-wrap{max-width:820px;margin:44px auto 0;text-align:left;background:var(--panel);border:1px solid var(--line);padding:32px}
+  @media(max-width:600px){.brief-wrap{padding:24px}}
+  .brief{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.brief{grid-template-columns:1fr}}
+  .brief label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+  .brief input,.brief select,.brief textarea{width:100%;padding:12px;border-radius:2px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-family:var(--font-b);font-size:15px}
+  .brief textarea{min-height:90px;resize:vertical}
+  .brief .full{grid-column:1/-1}
+  #copyMsg{font-size:14px;color:var(--gold);font-weight:600;margin-top:12px;min-height:20px}
+  .assure{font-size:14px;color:var(--muted);margin-top:16px}
+  .assure b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:44px 0 52px;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot .flogo{font-family:var(--font-d);font-size:24px;color:var(--ink);font-weight:700}
+  .foot .flogo em{font-style:italic;color:var(--gold);font-weight:600}
+  .foot .ftag{font-family:var(--font-m);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+  .foot nav{display:flex;flex-direction:column;gap:6px}
+  .foot nav a{text-decoration:none;font-family:var(--font-m);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .foot nav a:hover{color:var(--gold)}
+  .foot .fright{text-align:right}
+  @media(max-width:600px){.foot .fright{text-align:left}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">fill<em>rate</em><small>fillrate.media · Phoenix, AZ</small></a>
+    <nav class="navlinks" id="navLinks" aria-label="Main">
+      <a href="#why">Why we exist</a>
+      <a href="#what">What we do</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn small" href="#start">Book a fit call</a>
+    </nav>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">AI-native full-funnel agency</p>
+      <h1>From ad spend to<br /><em>booked calls.</em></h1>
+      <p class="sub">Fillrate runs your entire funnel. People make the ads. Experts buy the media. AI agents follow up with every lead in under 60 seconds and book the appointment. <b>One team, one outcome: a pipeline that ends in booked calls, not a spreadsheet of leads nobody called.</b></p>
+      <div class="hero-ctas">
+        <a class="btn" href="#start">Book a fit call</a>
+        <a class="btn ghost" href="#what">See what we do</a>
+      </div>
+      <div class="chips">
+        <span class="chip">AI-Native</span>
+        <span class="chip">Performance-Focused</span>
+        <span class="chip">Human Ad Creative</span>
+        <span class="chip">Phoenix, AZ</span>
+      </div>
+      <p style="margin-top:28px;font-size:14px;color:var(--faint)">Built for businesses already spending $5,000–$10,000+ / month on ads and losing leads between the click and the booking.</p>
+    </div>
+  </div>
+
+  <!-- WHY WE EXIST -->
+  <section id="why">
+    <div class="wrap">
+      <p class="kicker">Why we exist</p>
+      <h2>Most agencies sell leads. We sell <em>booked calls.</em></h2>
+      <div class="why-grid">
+        <div class="why-copy">
+          <p>Here's the part nobody puts on their website. <b>Most leads die in the gap between the click and the callback.</b> Someone fills out a form at 9 PM. Your front desk calls back at 10 the next morning. By then they've booked with whoever answered first.</p>
+          <p>The ad worked. The follow-up didn't. And the agency that sold you the lead still calls it a win.</p>
+          <p><b>That's not us.</b> Fillrate runs the ads and the follow-up under one roof, so there's nobody else to point at when a lead goes cold. Media buying gets them in the door. AI follow-up gets them on your calendar. We stay on the hook until the appointment is booked.</p>
+        </div>
+        <div class="quote">"A lead nobody follows up with isn't an asset. It's an expense."<span>The Fillrate rule</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="what">
+    <div class="wrap">
+      <p class="kicker">What we do</p>
+      <h2>The whole funnel, <em>end to end.</em></h2>
+      <p class="lead">Six jobs, one team. No handoffs, no gaps, no leads rotting in an inbox over the weekend.</p>
+      <div class="svc-grid">
+        <div class="svc"><span class="num">01</span><h3>Ad creative, made by humans</h3><p>Real creative, written and designed by people. AI is great at follow-up and bad at taste. Your ads won't look generated, because they aren't.</p></div>
+        <div class="svc"><span class="num">02</span><h3>Media buying</h3><p>Meta and paid social, managed daily. We optimize against cost per booked appointment, not clicks and impressions that don't pay rent.</p></div>
+        <div class="svc"><span class="num">03</span><h3>Instant AI follow-up</h3><p>The second a lead comes in, our AI calls and texts. Under 60 seconds, 24/7. Nights, weekends, holidays. Speed is the whole game, and we don't lose it.</p></div>
+        <div class="svc"><span class="num">04</span><h3>Lead nurture</h3><p>Didn't book on the first touch? The follow-up keeps going for days, not minutes. Objections handled, questions answered, second chances created.</p></div>
+        <div class="svc"><span class="num">05</span><h3>Booking &amp; reminders</h3><p>Appointments land directly on your calendar. Reminders go out. No-shows get chased and rebooked. Your team just shows up and closes.</p></div>
+        <div class="svc"><span class="num">06</span><h3>Reporting that matters</h3><p>One headline number: cost per booked appointment. Plus lead volume, response time, booking rate, and show rate. Nothing that doesn't connect to revenue.</p></div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="wk">Week 1</span><h3>Funnel audit</h3><p>We map your ads, follow-up speed, and booking rate, and show you exactly where leads leak.</p></div>
+        <div class="step"><span class="wk">Weeks 2–3</span><h3>Build</h3><p>Creative production, campaign structure, and AI agents trained on your services, prices, and FAQs.</p></div>
+        <div class="step"><span class="wk">Week 4</span><h3>Launch</h3><p>Ads go live with instant follow-up from day one. Every lead touched in under 60 seconds.</p></div>
+        <div class="step"><span class="wk">Ongoing</span><h3>Optimize</h3><p>Weekly optimization against one metric: cost per booked appointment. Monthly strategy reviews.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="math">
+    <div class="wrap">
+      <p class="kicker">Do the math</p>
+      <h2>Where do your leads <em>actually leak?</em></h2>
+      <p class="lead">Drag the sliders to your real numbers. The gap between leads and booked appointments is where most ad budgets quietly die. It's the gap Fillrate is built to close.</p>
+      <div class="calc">
+        <div class="calc-box">
+          <div class="field">
+            <label>Monthly ad spend <output id="oSpend">$10,000</output></label>
+            <input type="range" id="inSpend" min="3000" max="50000" step="500" value="10000" />
+            <small>Fillrate clients typically spend $5,000–$10,000+ to start.</small>
+          </div>
+          <div class="field">
+            <label>Cost per lead <output id="oCpl">$50</output></label>
+            <input type="range" id="inCpl" min="15" max="250" step="5" value="50" />
+          </div>
+          <div class="field">
+            <label>Leads you currently book <output id="oBook">15%</output></label>
+            <input type="range" id="inBook" min="5" max="50" step="1" value="15" />
+            <small>Slow follow-up is the #1 cause of low booking rates.</small>
+          </div>
+          <div class="field">
+            <label>Average value of a new customer <output id="oVal">$800</output></label>
+            <input type="range" id="inVal" min="100" max="5000" step="50" value="800" />
+          </div>
+          <div class="field target">
+            <label>Your target booking rate <output id="oTarget">25%</output></label>
+            <input type="range" id="inTarget" min="10" max="60" step="1" value="25" />
+            <small><b style="color:var(--gold)">Adjustable target, not a guarantee.</b> Set the booking rate you want to aim at. It's the goal we work toward together, not a promised result.</small>
+          </div>
+        </div>
+        <div class="calc-box" aria-live="polite">
+          <p style="font-family:var(--font-m);font-weight:600;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)">Booked appointments / month</p>
+          <div style="display:flex;gap:36px;flex-wrap:wrap;margin-top:14px">
+            <div><div class="result-big" id="rNow" style="color:var(--muted)">30</div><p style="font-size:14px;color:var(--muted)">today, at your booking rate</p></div>
+            <div><div class="result-big" id="rFill">50</div><p style="font-size:14px;color:var(--muted)">at your <span id="rTargetLabel">25%</span> target</p></div>
+          </div>
+          <div class="result-grid">
+            <div><b id="rLeads">200</b><span>leads per month</span></div>
+            <div><b id="rExtra">+20</b><span>extra bookings / month</span></div>
+            <div><b id="rRev">$16,000</b><span>added monthly customer value</span></div>
+            <div><b id="rYear">$192,000</b><span>added yearly customer value</span></div>
+          </div>
+          <p class="fineprint">Illustrative estimator using your inputs and the target booking rate you set above. A target is a goal, not a guarantee. Your fit call pressure-tests these numbers against your actual funnel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section id="who">
+    <div class="wrap">
+      <p class="kicker">Who it's for</p>
+      <h2>Built for businesses where one booking is <em>real money.</em></h2>
+      <p class="lead">If a single new customer is worth hundreds or thousands of dollars, leaking leads is expensive. Fillrate is designed for operators with the scale to feed the funnel.</p>
+      <div class="grid3">
+        <div class="vcard"><span class="tag">Aesthetics</span><h3>Med spas &amp; aesthetics</h3><p>Multi-location med spas, laser, injectables, and wellness clinics where consults turn into high-value treatment plans.</p><div class="ex">Best fit: 2+ locations, treatment value $500+</div></div>
+        <div class="vcard"><span class="tag">Financial</span><h3>Banks &amp; insurance</h3><p>Regional banks, credit unions, and insurance agencies competing for appointments, applications, and policy reviews.</p><div class="ex">Best fit: multi-branch, appointment-driven sales</div></div>
+        <div class="vcard"><span class="tag">Local services</span><h3>High-ticket local services</h3><p>Home services, legal, dental, and other appointment-based businesses spending seriously on ads and feeling the follow-up gap.</p><div class="ex">Best fit: $5k+/mo ad spend, booked-call sales motion</div></div>
+      </div>
+      <p class="notfit"><b>Not a fit (yet):</b> businesses spending under $5,000/month on ads, e-commerce without an appointment step, or anyone looking for a one-month test. The funnel needs volume and time to compound.</p>
+    </div>
+  </section>
+
+  <!-- WHY CLIENTS CHOOSE US -->
+  <section id="choose">
+    <div class="wrap">
+      <p class="kicker">Why clients choose us</p>
+      <h2>The unfair <em>advantage.</em></h2>
+      <div class="choose-grid">
+        <div class="choose"><h3>One team owns the <em>whole funnel</em></h3><p>Your ads and your follow-up live under one roof. When something underperforms, there's no other agency to blame. It's on us, and we fix it.</p></div>
+        <div class="choose"><h3>AI-native, not <em>AI-decorated</em></h3><p>AI isn't a feature we bolted on. The follow-up, nurture, and booking run on AI agents built for exactly this, working every hour your team doesn't.</p></div>
+        <div class="choose"><h3>Humans where humans <em>matter</em></h3><p>People make the ads and the strategy. Machines do the chasing. You get taste where it counts and speed where it counts.</p></div>
+        <div class="choose"><h3>Performance is the <em>contract</em></h3><p>Retainer plus a percentage of ad spend, so our pay scales with the budget we're accountable for. We report on booked appointments. Full stop.</p></div>
+      </div>
+      <div class="partners">
+        <div class="person"><div class="avatar">JL</div><div><h3>James Lee</h3><p class="role">Partner · Media &amp; Strategy</p><p>Runs the marketing side: ad strategy, media buying, and creative direction. James makes sure the right people see an offer worth acting on.</p></div></div>
+        <div class="person"><div class="avatar">BL</div><div><h3>Brian Lane</h3><p class="role">Partner · AI &amp; Automation</p><p>Runs the AI side: the agents that answer every lead in seconds, nurture for days, and put booked appointments on your calendar.</p></div></div>
+      </div>
+      <p style="margin-top:20px;color:var(--muted);font-size:15px">Fillrate is a 50/50 partnership between the two people who actually do the work. No account-manager telephone game.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2>We win when your <em>calendar fills.</em></h2>
+      <p class="lead">No per-lead games. No hourly billing. A straightforward partnership model with the commitment the funnel needs to work.</p>
+      <div class="price-card">
+        <div>
+          <h3>Retainer + % of ad spend</h3>
+          <p>A flat monthly retainer covers the team, the creative, and the AI infrastructure. A percentage of ad spend aligns our management fee with the scale we're responsible for.</p>
+          <div class="formula">Your retainer <span>+ ~10% of ad spend</span></div>
+          <p>Exact retainer is scoped on your fit call based on locations, markets, and creative volume. <b>Minimum engagement: 6–12 months.</b> Anything shorter doesn't give testing and nurture time to pay off. We'd rather tell you that up front.</p>
+          <p style="margin-top:22px"><a class="btn" href="#start">Book a fit call</a></p>
+        </div>
+        <div>
+          <p class="incl-head">Included in every engagement</p>
+          <ul class="incl">
+            <li>Ad strategy, offers &amp; landing direction</li>
+            <li>Human-made ad creative (no AI slop)</li>
+            <li>Campaign management &amp; optimization</li>
+            <li>AI voice + text agents, 24/7</li>
+            <li>Instant lead response &amp; 7-day nurture</li>
+            <li>Calendar booking, reminders &amp; no-show recovery</li>
+            <li>Reporting on cost per booked appointment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <p class="kicker">Questions</p>
+      <h2>Before you <em>ask.</em></h2>
+      <p class="lead">The honest answers to what every prospect asks first.</p>
+      <details><summary>Why do you require 6–12 month contracts?</summary><p>Because the funnel compounds. Creative testing takes weeks, nurture sequences take days per lead, and booking-rate gains show up over months, not days. Short tests mostly measure the learning period. We'd rather set that expectation than sell you a 30-day experiment set up to disappoint.</p></details>
+      <details><summary>Will the ads look AI-generated?</summary><p>No. Ad creative is made by a human creative on our team. That's a deliberate choice. AI runs the follow-up and booking, where speed matters. Humans make the ads, where taste matters.</p></details>
+      <details><summary>How fast do leads actually get contacted?</summary><p>Under 60 seconds, around the clock. The moment a lead comes in, the AI agent calls and texts. If they don't book, a multi-day nurture sequence keeps following up. That's the work most front desks never have time for.</p></details>
+      <details><summary>What do you report on?</summary><p>Cost per booked appointment is the headline number, alongside lead volume, response time, booking rate, and show rate. If a metric doesn't connect to booked revenue, we don't lead with it.</p></details>
+      <details><summary>What size business is Fillrate for?</summary><p>Mid-to-large businesses spending at least $5,000–$10,000/month on ads: multi-location med spas, banks and credit unions, insurance agencies, and other high-ticket, appointment-driven businesses. Below that spend, the math rarely justifies a full-funnel team.</p></details>
+      <details><summary>Do you replace our front desk or CRM?</summary><p>No. The AI agents work alongside your team. They handle the speed and persistence (instant response, after-hours, long follow-up) and book into your existing calendar. Your team handles the humans in the room.</p></details>
+    </div>
+  </section>
+
+  <!-- CLOSE / FIT BRIEF -->
+  <section id="start">
+    <div class="wrap close">
+      <p class="kicker">Ready when you are</p>
+      <h2>Let's fill your <em>pipeline.</em></h2>
+      <p class="lead">Build your fit brief below. It takes 60 seconds. <b>Fillrate's AI assistant will reach out to lock in your call time</b>, and you'll talk to a partner, not a salesperson. You'll get a straight answer on whether we're a fit, even if that answer is no.</p>
+      <div class="brief-wrap">
+        <form id="briefForm" onsubmit="return false">
+          <div class="brief">
+            <div><label for="bBiz">Business name &amp; type</label><input id="bBiz" placeholder="e.g. Desert Glow Med Spa — 3 locations" /></div>
+            <div><label for="bSpend">Current monthly ad spend</label><select id="bSpend"><option>Under $5,000</option><option selected>$5,000 – $10,000</option><option>$10,000 – $25,000</option><option>$25,000+</option><option>Not running ads yet</option></select></div>
+            <div><label for="bLeak">Biggest leak right now</label><select id="bLeak"><option>Leads don't get followed up fast enough</option><option>Ads bring clicks but few leads</option><option>Leads book but don't show up</option><option>No follow-up system at all</option></select></div>
+            <div><label for="bVal">Value of one new customer</label><input id="bVal" placeholder="e.g. $1,200 average treatment plan" /></div>
+            <div class="full"><label for="bNote">Anything else we should know?</label><textarea id="bNote" placeholder="Locations, markets, current tools, timelines…"></textarea></div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn" id="copyBtn" type="button">Copy my brief</button>
+            <a class="btn ghost" href="#pricing">Review pricing first</a>
+          </div>
+          <p id="copyMsg" role="status"></p>
+          <p class="assure">Once your brief is in, <b>Fillrate's AI assistant reaches out to lock in your call time.</b> No form data leaves this page until you send it.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="flogo">fill<em>rate</em></div>
+      <div class="ftag">From ad spend to booked calls</div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#why">Why we exist</a>
+      <a href="#what">What we do</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#start">Book a fit call</a>
+    </nav>
+    <div class="fright">
+      <p>Phoenix, AZ · Serving clients coast to coast</p>
+      <p style="margin-top:6px">Ads by humans. Follow-up by AI. Calendars filled by both.</p>
+      <p style="margin-top:6px;color:var(--faint)">© 2026 Fillrate · fillrate.media</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobile menu
+  var btn=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
+  btn.addEventListener('click',function(){var open=links.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'☰';});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.textContent='☰';btn.setAttribute('aria-expanded','false');}});
+
+  // calculator
+  function fmt(n){return n.toLocaleString('en-US');}
+  function money(n){return '$'+fmt(Math.round(n));}
+  var spend=document.getElementById('inSpend'),cpl=document.getElementById('inCpl'),book=document.getElementById('inBook'),val=document.getElementById('inVal'),target=document.getElementById('inTarget');
+  function calc(){
+    var s=+spend.value,c=+cpl.value,b=+book.value,v=+val.value,t=+target.value;
+    document.getElementById('oSpend').textContent=money(s);
+    document.getElementById('oCpl').textContent=money(c);
+    document.getElementById('oBook').textContent=b+'%';
+    document.getElementById('oVal').textContent=money(v);
+    document.getElementById('oTarget').textContent=t+'%';
+    document.getElementById('rTargetLabel').textContent=t+'%';
+    var leads=Math.round(s/c);
+    var now=Math.round(leads*b/100);
+    var goal=Math.max(now,Math.round(leads*t/100));
+    var extra=goal-now;
+    document.getElementById('rLeads').textContent=fmt(leads);
+    document.getElementById('rNow').textContent=fmt(now);
+    document.getElementById('rFill').textContent=fmt(goal);
+    document.getElementById('rExtra').textContent='+'+fmt(extra);
+    document.getElementById('rRev').textContent=money(extra*v);
+    document.getElementById('rYear').textContent=money(extra*v*12);
+  }
+  [spend,cpl,book,val,target].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+
+  // brief copy
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var lines=[
+      'FILLRATE FIT BRIEF',
+      'Business: '+(document.getElementById('bBiz').value||'(not provided)'),
+      'Monthly ad spend: '+document.getElementById('bSpend').value,
+      'Biggest leak: '+document.getElementById('bLeak').value,
+      'Value of one new customer: '+(document.getElementById('bVal').value||'(not provided)'),
+      'Notes: '+(document.getElementById('bNote').value||'(none)')
+    ].join('\n');
+    var msg=document.getElementById('copyMsg');
+    function done(){msg.textContent='✓ Brief copied. Paste it into an email or bring it along, and Fillrate\'s AI assistant will reach out to lock in your call time.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(done,function(){fallback();});}else{fallback();}
+    function fallback(){var ta=document.createElement('textarea');ta.value=lines;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed — your brief: '+lines;}document.body.removeChild(ta);}
+  });
+})();
+</script>
+</body>
+</html>
