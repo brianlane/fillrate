@@ -4,9 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="assets/brand/fillrate-mark-gold-ondark-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="assets/brand/fillrate-mark-gold-ondark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/brand/fillrate-profile-gold-on-black-1024.png" />
 <title>Fillrate — From ad spend to booked calls</title>
 <meta name="description" content="Fillrate is an AI-native agency in Phoenix, AZ. Human-made ads, expert media buying, and AI agents that follow up with every lead in seconds and book the appointment." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://fillrate.media/" />
+<meta property="og:description" content="Fillrate is an AI-native agency in Phoenix, AZ. Human-made ads, expert media buying, and AI agents that follow up with every lead in seconds and book the appointment." />
+<meta property="og:image" content="https://fillrate.media/assets/brand/fillrate-profile-gold-on-black-1024.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1024" />
+<meta property="og:image:height" content="1024" />
+<meta property="og:image:alt" content="Fillrate" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://fillrate.media/assets/brand/fillrate-profile-gold-on-black-1024.png" />
+<meta name="twitter:image:alt" content="Fillrate" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -34,9 +47,9 @@
   /* header */
   header{position:sticky;top:0;z-index:50;background:rgba(11,11,9,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
-  .logo{font-family:var(--font-d);font-weight:700;font-size:27px;letter-spacing:-.01em;text-decoration:none;line-height:1}
-  .logo em{font-style:italic;color:var(--gold);font-weight:600}
-  .logo small{display:block;font-family:var(--font-m);font-weight:500;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+  .logo{display:flex;align-items:center;text-decoration:none;line-height:0}
+  .logo img{display:block;height:52px;width:auto}
+  @media(max-width:1080px){.nav{padding-left:24px;padding-right:24px}}
   .navlinks{display:flex;gap:6px;align-items:center}
   .navlinks a{text-decoration:none;font-family:var(--font-m);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:10px 12px;color:var(--muted)}
   .navlinks a:hover{color:var(--ink)}
@@ -161,9 +174,8 @@
   .assure b{color:var(--ink)}
   footer{border-top:1px solid var(--line);padding:44px 0 52px;color:var(--muted);font-size:14px}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .foot .flogo{font-family:var(--font-d);font-size:24px;color:var(--ink);font-weight:700}
-  .foot .flogo em{font-style:italic;color:var(--gold);font-weight:600}
-  .foot .ftag{font-family:var(--font-m);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+  .foot .flogo img{display:block;height:48px;width:auto}
+  .foot .ftag{font-family:var(--font-m);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-top:12px}
   .foot nav{display:flex;flex-direction:column;gap:6px}
   .foot nav a{text-decoration:none;font-family:var(--font-m);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .foot nav a:hover{color:var(--gold)}
@@ -174,7 +186,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top">fill<em>rate</em><small>fillrate.media · Phoenix, AZ</small></a>
+    <a class="logo" href="#top"><img src="assets/brand/fillrate-lockup-gold-ondark-800.png" srcset="assets/brand/fillrate-lockup-gold-ondark-800.png 1x, assets/brand/fillrate-lockup-gold-ondark-1600.png 2x" width="800" height="264" alt="Fillrate" /></a>
     <nav class="navlinks" id="navLinks" aria-label="Main">
       <a href="#why">Why we exist</a>
       <a href="#what">What we do</a>
@@ -403,7 +415,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="flogo">fill<em>rate</em></div>
+      <div class="flogo"><img src="assets/brand/fillrate-lockup-gold-ondark-800.png" srcset="assets/brand/fillrate-lockup-gold-ondark-800.png 1x, assets/brand/fillrate-lockup-gold-ondark-1600.png 2x" width="800" height="264" alt="Fillrate" /></div>
       <div class="ftag">From ad spend to booked calls</div>
     </div>
     <nav aria-label="Footer">
