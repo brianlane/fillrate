@@ -37,7 +37,7 @@
   h1 em,h2 em{font-style:italic;color:var(--gold);font-weight:600}
   p{margin:0}
   a{color:inherit}
-  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button,[role="button"],summary,input[type="range"]{min-height:2.25rem}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
   .kicker{font-family:var(--font-m);font-weight:600;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
   .lead{color:var(--muted);font-size:18px;max-width:40em;margin-bottom:34px}
@@ -157,21 +157,15 @@
   summary::after{content:"+";font-size:24px;color:var(--gold);font-family:var(--font-b);font-weight:400}
   details[open ] summary::after{content:"−"}
   details p{color:var(--muted);padding:0 0 18px;font-size:15px}
-  /* close / brief */
+  /* close / fit call */
   .close{text-align:center}
   .close h2{margin-left:auto;margin-right:auto}
   .close .lead{margin-left:auto;margin-right:auto}
-  .brief-wrap{max-width:820px;margin:44px auto 0;text-align:left;background:var(--panel);border:1px solid var(--line);padding:32px}
-  @media(max-width:600px){.brief-wrap{padding:24px}}
-  .brief{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:820px){.brief{grid-template-columns:1fr}}
-  .brief label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
-  .brief input,.brief select,.brief textarea{width:100%;padding:12px;border-radius:2px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-family:var(--font-b);font-size:15px}
-  .brief textarea{min-height:90px;resize:vertical}
-  .brief .full{grid-column:1/-1}
-  #copyMsg{font-size:14px;color:var(--gold);font-weight:600;margin-top:12px;min-height:20px}
-  .assure{font-size:14px;color:var(--muted);margin-top:16px}
-  .assure b{color:var(--ink)}
+  .fit-call{max-width:720px;margin:10px auto 0;background:var(--panel);border:1px solid var(--line);padding:36px 32px}
+  .fit-call h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px;text-wrap:balance}
+  .fit-call p{color:var(--muted);font-size:16px;max-width:36em;margin-left:auto;margin-right:auto}
+  .fit-call-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  @media(max-width:600px){.fit-call{padding:28px 20px}.fit-call-actions{flex-direction:column;align-items:stretch}}
   footer{border-top:1px solid var(--line);padding:44px 0 52px;color:var(--muted);font-size:14px}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .foot .flogo img{display:block;height:48px;width:auto}
@@ -192,7 +186,7 @@
       <a href="#what">What we do</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn small" href="#start">Book a fit call</a>
+      <a class="btn small" data-fit-call href="#start">Book a fit call</a>
     </nav>
     <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
@@ -206,7 +200,7 @@
       <h1>From ad spend to<br /><em>booked calls.</em></h1>
       <p class="sub">Fillrate runs your entire funnel. People make the ads. Experts buy the media. AI agents follow up with every lead in under 60 seconds and book the appointment. <b>One team, one outcome: a pipeline that ends in booked calls, not a spreadsheet of leads nobody called.</b></p>
       <div class="hero-ctas">
-        <a class="btn" href="#start">Book a fit call</a>
+        <a class="btn" data-fit-call href="#start">Book a fit call</a>
         <a class="btn ghost" href="#what">See what we do</a>
       </div>
       <div class="chips">
@@ -268,7 +262,6 @@
           <div class="field">
             <label>Monthly ad spend <output id="oSpend">$10,000</output></label>
             <input type="range" id="inSpend" min="3000" max="50000" step="500" value="10000" />
-            <small>Fillrate clients typically spend $5,000–$10,000+ to start.</small>
           </div>
           <div class="field">
             <label>Cost per lead <output id="oCpl">$50</output></label>
@@ -316,9 +309,9 @@
       <div class="grid3">
         <div class="vcard"><span class="tag">Aesthetics</span><h3>Med spas &amp; aesthetics</h3><p>Multi-location med spas, laser, injectables, and wellness clinics where consults turn into high-value treatment plans.</p><div class="ex">Best fit: 2+ locations, treatment value $500+</div></div>
         <div class="vcard"><span class="tag">Financial</span><h3>Banks &amp; insurance</h3><p>Regional banks, credit unions, and insurance agencies competing for appointments, applications, and policy reviews.</p><div class="ex">Best fit: multi-branch, appointment-driven sales</div></div>
-        <div class="vcard"><span class="tag">Local services</span><h3>High-ticket local services</h3><p>Home services, legal, dental, and other appointment-based businesses spending seriously on ads and feeling the follow-up gap.</p><div class="ex">Best fit: $5k+/mo ad spend, booked-call sales motion</div></div>
+        <div class="vcard"><span class="tag">Local services</span><h3>High-ticket local services</h3><p>Home services, legal, dental, and other appointment-based businesses spending seriously on ads and feeling the follow-up gap.</p><div class="ex">Best fit: booked-call sales motion, with enough ad volume to feed the funnel</div></div>
       </div>
-      <p class="notfit"><b>Not a fit (yet):</b> businesses spending under $5,000/month on ads, e-commerce without an appointment step, or anyone looking for a one-month test. The funnel needs volume and time to compound.</p>
+      <p class="notfit"><b>Not a fit (yet):</b> businesses still building the ad volume a full funnel needs, e-commerce without an appointment step, or anyone looking for a one-month test. The funnel needs volume and time to compound.</p>
     </div>
   </section>
 
@@ -352,7 +345,7 @@
           <p>A flat monthly retainer covers the team, the creative, and the AI infrastructure. A percentage of ad spend aligns our management fee with the scale we're responsible for.</p>
           <div class="formula">Your retainer <span>+ ~10% of ad spend</span></div>
           <p>Exact retainer is scoped on your fit call based on locations, markets, and creative volume. <b>Minimum engagement: 6–12 months.</b> Anything shorter doesn't give testing and nurture time to pay off. We'd rather tell you that up front.</p>
-          <p style="margin-top:22px"><a class="btn" href="#start">Book a fit call</a></p>
+          <p style="margin-top:22px"><a class="btn" data-fit-call href="#start">Book a fit call</a></p>
         </div>
         <div>
           <p class="incl-head">Included in every engagement</p>
@@ -380,33 +373,25 @@
       <details><summary>Will the ads look AI-generated?</summary><p>No. Ad creative is made by a human creative on our team. That's a deliberate choice. AI runs the follow-up and booking, where speed matters. Humans make the ads, where taste matters.</p></details>
       <details><summary>How fast do leads actually get contacted?</summary><p>Under 60 seconds, around the clock. The moment a lead comes in, the AI agent calls and texts. If they don't book, a multi-day nurture sequence keeps following up. That's the work most front desks never have time for.</p></details>
       <details><summary>What do you report on?</summary><p>Cost per booked appointment is the headline number, alongside lead volume, response time, booking rate, and show rate. If a metric doesn't connect to booked revenue, we don't lead with it.</p></details>
-      <details><summary>What size business is Fillrate for?</summary><p>Mid-to-large businesses spending at least $5,000–$10,000/month on ads: multi-location med spas, banks and credit unions, insurance agencies, and other high-ticket, appointment-driven businesses. Below that spend, the math rarely justifies a full-funnel team.</p></details>
+      <details><summary>What size business is Fillrate for?</summary><p>Mid-to-large, appointment-driven businesses: multi-location med spas, banks and credit unions, insurance agencies, and other high-ticket operators with enough lead volume for a full-funnel team. Below that scale, the math rarely justifies the engagement.</p></details>
       <details><summary>Do you replace our front desk or CRM?</summary><p>No. The AI agents work alongside your team. They handle the speed and persistence (instant response, after-hours, long follow-up) and book into your existing calendar. Your team handles the humans in the room.</p></details>
     </div>
   </section>
 
-  <!-- CLOSE / FIT BRIEF -->
+  <!-- CLOSE / FIT CALL -->
   <section id="start">
     <div class="wrap close">
       <p class="kicker">Ready when you are</p>
       <h2>Let's fill your <em>pipeline.</em></h2>
-      <p class="lead">Build your fit brief below. It takes 60 seconds. <b>Fillrate's AI assistant will reach out to lock in your call time</b>, and you'll talk to a partner, not a salesperson. You'll get a straight answer on whether we're a fit, even if that answer is no.</p>
-      <div class="brief-wrap">
-        <form id="briefForm" onsubmit="return false">
-          <div class="brief">
-            <div><label for="bBiz">Business name &amp; type</label><input id="bBiz" placeholder="e.g. Desert Glow Med Spa — 3 locations" /></div>
-            <div><label for="bSpend">Current monthly ad spend</label><select id="bSpend"><option>Under $5,000</option><option selected>$5,000 – $10,000</option><option>$10,000 – $25,000</option><option>$25,000+</option><option>Not running ads yet</option></select></div>
-            <div><label for="bLeak">Biggest leak right now</label><select id="bLeak"><option>Leads don't get followed up fast enough</option><option>Ads bring clicks but few leads</option><option>Leads book but don't show up</option><option>No follow-up system at all</option></select></div>
-            <div><label for="bVal">Value of one new customer</label><input id="bVal" placeholder="e.g. $1,200 average treatment plan" /></div>
-            <div class="full"><label for="bNote">Anything else we should know?</label><textarea id="bNote" placeholder="Locations, markets, current tools, timelines…"></textarea></div>
-          </div>
-          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-            <button class="btn" id="copyBtn" type="button">Copy my brief</button>
-            <a class="btn ghost" href="#pricing">Review pricing first</a>
-          </div>
-          <p id="copyMsg" role="status"></p>
-          <p class="assure">Once your brief is in, <b>Fillrate's AI assistant reaches out to lock in your call time.</b> No form data leaves this page until you send it.</p>
-        </form>
+      <p class="lead">Book a 30 minute Fillrate Fit Call with a partner. You'll get a straight answer on whether we're a fit, even if that answer is no.</p>
+      <div class="fit-call">
+        <h3>30 minute Fillrate Fit Call</h3>
+        <p>Bring your ads, your follow-up, and the appointments you want on the calendar. We'll tell you where leads leak and whether Fillrate should run the funnel.</p>
+        <div class="fit-call-actions">
+          <!-- Booking URL lives only in FIT_CALL_URL, in the page script below. -->
+          <a class="btn" data-fit-call href="#start">Book a fit call</a>
+          <a class="btn ghost" href="#pricing">Review pricing first</a>
+        </div>
       </div>
     </div>
   </section>
@@ -422,7 +407,7 @@
       <a href="#why">Why we exist</a>
       <a href="#what">What we do</a>
       <a href="#pricing">Pricing</a>
-      <a href="#start">Book a fit call</a>
+      <a data-fit-call href="#start">Book a fit call</a>
     </nav>
     <div class="fright">
       <p>Phoenix, AZ · Serving clients coast to coast</p>
@@ -433,7 +418,10 @@
 </footer>
 
 <script>
+var FIT_CALL_URL = "https://www.newcoworker.com/book/fillrate/fit-call";
 (function(){
+  document.querySelectorAll("[data-fit-call]").forEach(function(el){el.href = FIT_CALL_URL;});
+
   // mobile menu
   var btn=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
   btn.addEventListener('click',function(){var open=links.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'☰';});
@@ -464,22 +452,6 @@
   }
   [spend,cpl,book,val,target].forEach(function(el){el.addEventListener('input',calc);});
   calc();
-
-  // brief copy
-  document.getElementById('copyBtn').addEventListener('click',function(){
-    var lines=[
-      'FILLRATE FIT BRIEF',
-      'Business: '+(document.getElementById('bBiz').value||'(not provided)'),
-      'Monthly ad spend: '+document.getElementById('bSpend').value,
-      'Biggest leak: '+document.getElementById('bLeak').value,
-      'Value of one new customer: '+(document.getElementById('bVal').value||'(not provided)'),
-      'Notes: '+(document.getElementById('bNote').value||'(none)')
-    ].join('\n');
-    var msg=document.getElementById('copyMsg');
-    function done(){msg.textContent='✓ Brief copied. Paste it into an email or bring it along, and Fillrate\'s AI assistant will reach out to lock in your call time.';}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(done,function(){fallback();});}else{fallback();}
-    function fallback(){var ta=document.createElement('textarea');ta.value=lines;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed — your brief: '+lines;}document.body.removeChild(ta);}
-  });
 })();
 </script>
 </body>
